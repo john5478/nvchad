@@ -28,12 +28,12 @@ if _is_wsl() then
   vim.g.clipboard = {
     name = 'WslClipboard',
     copy = {
-      ['+'] = 'clip.exe',
-      ['*'] = 'clip.exe',
+      ['+'] = { 'sh', '-c', 'iconv -f utf-8 -t utf-16le | clip.exe' },
+      ['*'] = { 'sh', '-c', 'iconv -f utf-8 -t utf-16le | clip.exe' },
     },
     paste = {
-      ['+'] = 'pwsh.exe -NoLogo -NoProfile -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
-      ['*'] = 'pwsh.exe -NoLogo -NoProfile -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
+      ['+'] = 'powershell.exe -NoLogo -NoProfile -c "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace(\'`r\', \'\'))"',
+      ['*'] = 'powershell.exe -NoLogo -NoProfile -c "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace(\'`r\', \'\'))"',
     },
     cache_enabled = 0,
   }
